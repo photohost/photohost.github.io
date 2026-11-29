@@ -159,8 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const row = document.createElement('a');
         row.className = 'SideNav-item d-flex flex-items-center flex-justify-between';
         row.href = url.href;
-        if (post.excerpt) row.dataset.excerpt = post.excerpt;
-        // Match Gmeek's homepage row structure so shared spacing and previews apply.
+        // Match Gmeek's homepage row structure so shared spacing applies.
         const center = document.createElement('div');
         center.className = 'd-flex flex-items-center';
         const source = [...feed.querySelectorAll(':scope > .SideNav-item')].find(item => item.href === url.href);
