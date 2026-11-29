@@ -217,6 +217,7 @@ html[data-blog-layout="post"] #footer { border-top: 1px dotted var(--paper-line)
     html[data-blog-layout="post"] .postTitle { font-size: 24px; }
     html[data-blog-layout="post"] #postBody { font-size: 16px; line-height: 1.95; }
     html[data-blog-layout="list"] .SideNav-item { padding: 14px 10px; }
+    html[data-blog-layout="list"] #content > .paginate-container, html[data-blog-layout="list"] #content > .feed-loader,
     html[data-blog-layout="list"] .paginate-container, html[data-blog-layout="list"] .feed-loader { grid-column: 1; margin: 20px; }
     html[data-blog-layout="list"] .listLabels { padding-left: 8px; gap: 14px; }
 }
