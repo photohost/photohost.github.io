@@ -299,7 +299,7 @@ html[data-blog-layout="list"] #header .title-right > * { margin-left: 0 !importa
     background: var(--paper-accent); transform-origin: left; transform: scaleX(0);
     pointer-events: none; transition: transform .15s linear;
 }
-/* Sheet of paper on a faint grid. Card 720px, text column 600px = about 34 characters per line. */
+/* Sheet of paper on a faint grid. Card 1000px like the home card: 220px left column (tick rail) + 780px article column, text 660px. */
 html[data-blog-layout="post"] {
     background-image:
         linear-gradient(to right, color-mix(in srgb, var(--paper-line) 38%, transparent) 1px, transparent 1px),
@@ -307,11 +307,18 @@ html[data-blog-layout="post"] {
     background-size: 28px 28px !important;
 }
 html[data-blog-layout="post"] body {
-    max-width: 720px; margin: 88px auto 56px; padding: 56px 60px 36px;
+    width: min(1000px, calc(100% - 32px)); max-width: none; margin: 88px auto 56px; padding: 56px 0 36px;
+    display: grid; grid-template-columns: 220px minmax(0, 1fr); align-content: start;
 }
+html[data-blog-layout="post"] body::before {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 220px; width: 1px; background: var(--paper-line); pointer-events: none;
+}
+html[data-blog-layout="post"] body > :is(#header, .article-meta, #content, #footer) { grid-column: 2; margin-left: 60px; margin-right: 60px; min-width: 0; }
+html[data-blog-layout="post"] body > #footer { margin-top: 28px; }
+html[data-blog-layout="post"] #paper-theme-toggle { display: none !important; }
 html[data-blog-layout="post"] #header .title-right { display: none; }
 
-/* Top bar: back link, title (fades in once the page title scrolls away), 目錄, theme switch */
+/* Top bar: back link and title (fades in once the page title scrolls away) */
 .post-topbar {
     position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 48px; box-sizing: border-box;
     display: grid; grid-template-columns: 1fr minmax(0, 2fr) 1fr; align-items: center; gap: 16px;
@@ -330,25 +337,7 @@ html[data-blog-layout="post"] #header .title-right { display: none; }
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity .25s ease;
 }
 .post-topbar.is-titled .post-topbar-title { opacity: 1; }
-.post-topbar-actions { justify-self: end; display: flex; align-items: center; gap: 20px; }
-.post-topbar-btn, .post-topbar #paper-theme-toggle {
-    all: unset; box-sizing: border-box; cursor: pointer; padding: 6px 0; color: var(--paper-muted);
-    font-family: inherit; font-size: 13px; letter-spacing: .08em; border-radius: 0;
-}
-.post-topbar-btn:hover, .post-topbar #paper-theme-toggle:hover, .post-topbar-btn[aria-expanded="true"] { color: var(--paper-accent); }
-.post-topbar-btn:focus-visible, .post-topbar #paper-theme-toggle:focus-visible, .post-topbar-back:focus-visible { outline: 2px solid var(--paper-accent); outline-offset: 3px; }
-#post-toc-panel {
-    position: absolute; top: 48px; right: 24px; width: min(340px, calc(100vw - 32px)); max-height: calc(100vh - 72px); overflow-y: auto;
-    padding: 10px 0; background: var(--paper-panel); border: 1px solid var(--paper-line);
-    box-shadow: 0 16px 32px -20px rgba(43,38,32,.5);
-}
-#post-toc-panel[hidden] { display: none; }
-#post-toc-panel a { display: flex; gap: 14px; align-items: baseline; padding: 9px 20px; color: var(--paper-ink) !important; text-decoration: none; font-size: 14px; line-height: 1.6; }
-#post-toc-panel a:hover { background: var(--paper-hover); color: var(--paper-accent) !important; }
-#post-toc-panel a span { flex: none; min-width: 1.6em; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; color: var(--paper-accent); }
-#post-toc-panel a[data-depth="1"] { padding-left: 34px; }
-#post-toc-panel a[data-depth="2"] { padding-left: 48px; }
-#post-toc-panel a[data-depth="3"] { padding-left: 62px; }
+.post-topbar-back:focus-visible { outline: 2px solid var(--paper-accent); outline-offset: 3px; }
 
 /* Title block: title, then date / tag / reading time, then one rule */
 html[data-blog-layout="post"] #header { border-bottom: 0 !important; padding: 0 !important; margin: 0 0 14px; }
@@ -395,11 +384,11 @@ html[data-blog-layout="post"] #postBody img { max-width: 100%; height: auto; }
 .post-pager a:focus-visible { outline: 2px solid var(--paper-accent); outline-offset: 4px; }
 html[data-blog-layout="post"] #content > div[style*="float"][style*="right"] { float: none !important; text-align: right; margin-top: 20px !important; color: var(--paper-muted); }
 
-/* Tick TOC: left rail. The wide-screen rail needs room beside the card, so it hides below 1180px. */
+/* Tick TOC: the card's left column. Sticky while reading; hidden below 761px. */
 #article-toc {
-    position: fixed !important; z-index: 20; top: 50%; transform: translateY(-50%);
-    left: max(16px, min(calc((100vw - 720px) / 2 - 240px), 120px));
-    display: flex; flex-direction: column; gap: 2px; padding: 8px 0; max-height: 80vh; overflow-y: auto; scrollbar-width: none;
+    grid-column: 1; grid-row: 1 / span 4; align-self: start; position: sticky !important; top: 96px; z-index: 20;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 0 8px 32px; box-sizing: border-box;
+    max-height: calc(100vh - 128px); overflow-y: auto; scrollbar-width: none;
     background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
 }
 #article-toc::-webkit-scrollbar { display: none; }
@@ -425,14 +414,12 @@ html[data-blog-layout="post"] #content > div[style*="float"][style*="right"] { f
     transition: opacity .18s ease, visibility 0s .18s;
 }
 #toc-tip.is-visible { opacity: 1; visibility: visible; transition-delay: 0s, 0s; }
-@media (max-width: 1179px) {
-    #article-toc, #toc-tip { display: none !important; }
-}
 @media (max-width: 760px) {
+    #article-toc, #toc-tip { display: none !important; }
+    html[data-blog-layout="post"] body { display: block; width: auto; margin: 48px 0 0; padding: 28px 20px 28px; }
+    html[data-blog-layout="post"] body::before { display: none; }
+    html[data-blog-layout="post"] body > :is(#header, .article-meta, #content, #footer) { margin-left: 0; margin-right: 0; }
     .post-topbar { grid-template-columns: auto 1fr auto; padding: 0 16px; gap: 10px; }
-    .post-topbar-actions { gap: 14px; }
-    #post-toc-panel { right: 8px; }
-    html[data-blog-layout="post"] body { margin: 48px 0 0; padding: 28px 20px 28px; }
     html[data-blog-layout="post"] #postBody .post-figure { margin: 1.6em -8px; }
     html[data-blog-layout="post"] #postBody .post-figure figcaption { margin: 8px 8px 0; }
     .post-pager { flex-direction: column; gap: 10px; }
