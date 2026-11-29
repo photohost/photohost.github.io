@@ -1,4 +1,4 @@
-/* D1 article chrome: top bar (back, title, 目錄, theme), figures with captions.
+/* D1 article chrome: top bar (back link and fading title), figures with captions.
    Previous/next links and reading time are written into the page by the site build. */
 document.addEventListener('DOMContentLoaded', () => {
     const root = document.documentElement;
@@ -50,57 +50,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const title = document.createElement('span');
     title.className = 'post-topbar-title';
     title.textContent = document.title;
-    const actions = document.createElement('div');
-    actions.className = 'post-topbar-actions';
-    bar.append(back, title, actions);
-
-    const headings = Array.from(body.querySelectorAll('h1,h2,h3,h4,h5,h6')).filter(h => h.id && h.textContent.trim());
-    let panel = null, toggle = null;
-    function closePanel() {
-        if (!panel) return;
-        panel.hidden = true;
-        toggle.setAttribute('aria-expanded', 'false');
-    }
-    if (headings.length) {
-        toggle = document.createElement('button');
-        toggle.type = 'button';
-        toggle.className = 'post-topbar-btn';
-        toggle.textContent = '目錄';
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.setAttribute('aria-controls', 'post-toc-panel');
-        panel = document.createElement('nav');
-        panel.id = 'post-toc-panel';
-        panel.setAttribute('aria-label', '文章目錄');
-        panel.hidden = true;
-        const minLevel = Math.min(...headings.map(h => Number(h.tagName[1])));
-        headings.forEach(h => {
-            const link = document.createElement('a');
-            link.href = '#' + encodeURIComponent(h.id);
-            link.dataset.depth = Number(h.tagName[1]) - minLevel;
-            const num = document.createElement('span');
-            num.textContent = h.dataset.num || '';
-            link.append(num, document.createTextNode(h.textContent.trim()));
-            link.addEventListener('click', closePanel);
-            panel.append(link);
-        });
-        toggle.addEventListener('click', () => {
-            panel.hidden = !panel.hidden;
-            toggle.setAttribute('aria-expanded', String(!panel.hidden));
-        });
-        document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { closePanel(); toggle.focus(); } });
-        document.addEventListener('click', e => {
-            if (!panel.hidden && !panel.contains(e.target) && e.target !== toggle) closePanel();
-        });
-        actions.append(toggle);
-    }
+    bar.append(back, title);
     document.body.before(bar);
-    if (panel) bar.append(panel);
-
-    /* The theme switch is created by paper-theme.js; adopt it once that script has run. */
-    setTimeout(() => {
-        const theme = document.querySelector('#paper-theme-toggle');
-        if (theme) actions.append(theme);
-    }, 0);
 
     /* ── bar fade: rule appears after the first scroll; the title once the page title has left ── */
     const pageTitle = document.querySelector('#header .postTitle');

@@ -1,7 +1,7 @@
 /* D1 "Book Page" article layout: numbered headings, tick TOC on the left, reading progress bar.
    The left rail shows a tick (01, 02 …) per heading. Hovering or focusing a tick shows the section
    title in one floating tip whose width is measured against the article card, so it can never
-   touch the article text. Narrow screens hide the rail; the top bar's 目錄 button lists sections. */
+   touch the article text. The rail is the article card's left column; narrow screens hide it. */
 document.addEventListener('DOMContentLoaded', () => {
     const body = document.querySelector('#postBody');
     if (!body || document.querySelector('#article-toc')) return;
@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return { heading, tick };
     });
     if (entries.length) {
-        body.before(rail);
+        document.body.prepend(rail);
         document.body.classList.add('has-article-toc');
     }
 
@@ -60,10 +60,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.append(tip);
     const GAP = 16; // minimum clear space between the tip and the article card
     function showTip(tick) {
-        const card = document.body.getBoundingClientRect();
+        const head = document.querySelector('#header') || body;
         const box = tick.getBoundingClientRect();
         const left = box.right + 8;
-        const room = card.left - GAP - left;
+        const room = head.getBoundingClientRect().left - GAP - left;
         if (room < 96) return hideTip();
         tip.textContent = tick.querySelector('.toc-label').textContent;
         tip.style.maxWidth = Math.min(280, room) + 'px';
