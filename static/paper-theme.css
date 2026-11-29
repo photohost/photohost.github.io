@@ -568,3 +568,16 @@ dialog#image-viewer[open] { animation: lb-in .2s ease-out; }
     dialog#image-viewer[open] { animation: none; }
     .viewer-stage img { transition: none; }
 }
+
+/* ===== Home on phones: the header is one compact row, not a full-height column ===== */
+@media (max-width: 760px) {
+    html[data-blog-layout="list"] body { overflow-x: clip; }
+    html[data-blog-layout="list"] #header {
+        position: static; top: auto; height: auto; min-height: 0; box-sizing: border-box;
+        flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; overflow: hidden;
+    }
+    html[data-blog-layout="list"] #header .title-left { flex: 0 1 auto !important; min-width: 0; overflow: visible !important; }
+    html[data-blog-layout="list"] #header .title-right { flex-wrap: wrap; justify-content: flex-end; gap: 6px 16px; max-width: 100%; align-self: center; }
+    html[data-blog-layout="list"] #header .inline-search > input { max-width: 0; pointer-events: none; }
+    html[data-blog-layout="list"] #header .inline-search.is-expanded > input { max-width: none; pointer-events: auto; }
+}
