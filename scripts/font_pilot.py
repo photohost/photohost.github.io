@@ -64,10 +64,26 @@ def font_head(path, html, head, use_existing=False):
         except (OSError, ValueError, TypeError):
             pass  # Actual page text is still covered; runtime guards dynamic additions.
     characters = parser.existing_characters if use_existing else None
-    if characters is None:
-        characters = "".join(sorted(c for c in parser.characters if c.isprintable()))
-    query = "&amp;text=" + quote(characters, safe="")
     urls = FONT_URL.findall(head)
+
+    def fits(text):
+        return all(len(url) + len("&amp;text=" + quote(text, safe="")) <= 7500 for url in urls)
+
+    if characters is None:
+        base = set(c for c in parser.characters if c.isprintable())
+        characters = "".join(sorted(base))
+        if path.parent == Path('docs'):
+            # The home page's drifting background text is drawn from phrases.json; cover it in the subset
+            # so those glyphs are not drawn in a fallback font. Skipped when it would overflow the URL limit.
+            try:
+                phrases = json.loads(Path('static/phrases.json').read_text(encoding='utf-8'))
+                extra = set("".join(p for p in phrases if isinstance(p, str)))
+                wider = "".join(sorted(c for c in base | extra if c.isprintable()))
+                if fits(wider):
+                    characters = wider
+            except (OSError, ValueError, TypeError):
+                pass
+    query = "&amp;text=" + quote(characters, safe="")
     if any(len(url) + len(query) > 7500 for url in urls):
         return head
     result = FONT_URL.sub(lambda match: match[0] + query, head)
