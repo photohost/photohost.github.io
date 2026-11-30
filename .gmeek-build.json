@@ -36,7 +36,7 @@
   "renderer": {
     "scripts/build_gmeek.py": "548ea2adcbbb1be95a1bf2d0e1d007b95301bd1e50657bfd016b8a8a5ab89ec5",
     "scripts/content_excerpts.py": "87ef950f8a5c7fafe2ef7b288b29db0000d1ef9e6fd79950b970a0349eaaa335",
-    "scripts/font_pilot.py": "b5dfa817781d5afcdfa9051eac5d2836d378d6f2db591f248e1872a7b120f5ae",
+    "scripts/font_pilot.py": "36e6e8652672c647fe3afc3532831bd8376d96a6d0c5c44fc2fb91f4c60439c8",
     "scripts/image_reading.py": "56292d3aff8c36c7494290d39eb263d8249f82da3b3eddb6d9b95e1e6a0325a6",
     "scripts/legacy_images.py": "2bd4f29fb05a89a8e628b3c819c767c72852ffb6f8ffa9d8deb672ba6c7c9566",
     "scripts/make_phrases.py": "2338eb47a16bfb9793d6df5ea84bef733026a285261848cbd82993e877947c93",
@@ -53,7 +53,7 @@
     "article-toc.js": "cc169ca5269202ad69b179d008f1382f9a2b4ff9850739914c2ca4a9ef5dba59",
     "assets": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
     "counter.js": "cd3e51d91022b99c77d1873e598b4f5593a95f2da4a3074ca92ee7a01a3ee0d6",
-    "font-fallback.js": "27f363cc0b5c8c7cde0480332675e79dcc85336ce355bdf0fe0c8660ad434340",
+    "font-fallback.js": "52f641b494fc5589126e7c02bad95295b69c439e970bc957bd487f2fc2c6daf9",
     "inline-search.css": "ee71339b834e580ea195b786b8d3edc2d39112b0dcbb9ffe86572e7190ec4b67",
     "inline-search.js": "c4cec240d35c6089a5bfdd1fbe2f3fc8b6c26be74aece8a2c9930150ec808817",
     "notion-assets/01c69f4fea799d9ba7fd79106173d34e9c29691586ee1e8221b99875c496b6e7.png": "01c69f4fea799d9ba7fd79106173d34e9c29691586ee1e8221b99875c496b6e7",
