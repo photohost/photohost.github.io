@@ -41,6 +41,13 @@ class FontSubsetTests(unittest.TestCase):
         result = font_head(Path('docs/index.html'), '<body>首頁</body>', HEAD)
         self.assertTrue(set('未載入標題分類').issubset(unquote(result)))
 
+    def test_home_subset_covers_background_phrases(self):
+        Path('static/phrases.json').write_text(json.dumps(['炸雞肥宅聚餐', '背景句']), encoding='utf-8')
+        result = font_head(Path('docs/index.html'), '<body>首頁</body>', HEAD)
+        self.assertTrue(set('炸雞肥宅聚餐背景句').issubset(unquote(result)))
+        article = font_head(Path('docs/post/a.html'), '<body>文章</body>', HEAD)
+        self.assertNotIn('炸', unquote(article))
+
     def test_large_subset_keeps_full_fonts(self):
         page = '<body>' + ''.join(chr(i) for i in range(0x4e00, 0x5600)) + '</body>'
         self.assertEqual(font_head(Path('docs/post/long.html'), page, HEAD), HEAD)
